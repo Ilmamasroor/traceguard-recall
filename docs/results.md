@@ -1,18 +1,17 @@
 # Measured results
 
-Written by `node scripts/evaluate.mjs` on 2026-12-15 13:51 UTC.
-Machine: 2 CPU cores, 8 GB memory, Node.js v22.23.5.
-Run on a cloud Linux machine with the test harness (no Spring Boot) and the Regorus policy engine instead of OPA.
+Written by `node scripts/evaluate.mjs` on 2026-12-15 18:58 UTC.
+Machine: 8 CPU cores, 16 GB memory, Node.js v26.15.0.
 
 | Metric | Target | Result |
 | --- | --- | --- |
 | Seeded poisoned hunks caught | 100% | 100% (20 of 20) |
 | Links surviving rebase, squash or rename | All seeded cases | 100% (15 of 15) |
-| Flag to recall report, 10,000 hunks | Under 60 s | 0.29 s |
+| Flag to recall report, 10,000 hunks | Under 60 s | 0.35 s |
 | Edits made before the read and wrongly listed | 0 | 0 |
 | Negative tests passed | All | 12 of 12 |
 
-Linking 10,000 hunks when they were committed took 50.8 s in total.
+Linking 10,000 hunks when they were committed took 42.6 s in total.
 
 ## Over-recall
 
