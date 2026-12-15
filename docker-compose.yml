@@ -1,0 +1,90 @@
+# Two organisations and one shared log on one computer. Every port is local only.
+name: traceguard
+
+x-core: &core
+  build: ./server
+  depends_on:
+    db: { condition: service_healthy }
+    opa: { condition: service_started }
+    log: { condition: service_started }
+  restart: on-failure
+
+x-core-env: &core-env
+  SPRING_PROFILES_ACTIVE: core
+  PORT: 8081
+  DB_USER: tg
+  DB_PASSWORD: ${DB_PASSWORD:?Run node scripts/keys.mjs first}
+  KEYS_DIR: /keys
+  LOG_URL: http://log:8090
+  OPA_URL: http://opa:8181
+  AI_PROVIDER: ${AI_PROVIDER:-none}
+  AI_MODEL: ${AI_MODEL:-gpt-4o-mini}
+  OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: tg
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Run node scripts/keys.mjs first}
+      POSTGRES_DB: tg_org_a
+    volumes:
+      - ./deploy/databases.sql:/docker-entrypoint-initdb.d/databases.sql:ro
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "tg", "-d", "tg_tlog"]
+      interval: 2s
+      retries: 30
+
+  opa:
+    image: openpolicyagent/opa:1.4.2
+    command: ["run", "--server", "--addr=0.0.0.0:8181", "/policy/merge.rego"]
+    volumes: ["./policy:/policy:ro"]
+
+  log:
+    build: ./server
+    depends_on:
+      db: { condition: service_healthy }
+    restart: on-failure
+    environment:
+      SPRING_PROFILES_ACTIVE: log
+      PORT: 8090
+      DB_URL: jdbc:postgresql://db:5432/tg_tlog
+      DB_USER: tg
+      DB_PASSWORD: ${DB_PASSWORD}
+      KEYS_DIR: /keys
+    volumes: ["./keys/orgs:/keys/orgs:ro", "./keys/private/log.key:/keys/private/log.key:ro"]
+    ports: ["127.0.0.1:8090:8090"]
+
+  # Each Core gets only its own private key.
+  core-a:
+    <<: *core
+    environment:
+      <<: *core-env
+      ORG_ID: org-a
+      ADMIN_TOKEN: ${ADMIN_TOKEN_A}
+      DB_URL: jdbc:postgresql://db:5432/tg_org_a
+      GITHUB_TOKEN: ${GITHUB_TOKEN:-}
+    volumes: ["./keys/orgs:/keys/orgs:ro", "./keys/log.pub:/keys/log.pub:ro", "./keys/private/org-a.key:/keys/private/org-a.key:ro"]
+    ports: ["127.0.0.1:8081:8081"]
+
+  core-b:
+    <<: *core
+    environment:
+      <<: *core-env
+      ORG_ID: org-b
+      ADMIN_TOKEN: ${ADMIN_TOKEN_B}
+      DB_URL: jdbc:postgresql://db:5432/tg_org_b
+    volumes: ["./keys/orgs:/keys/orgs:ro", "./keys/log.pub:/keys/log.pub:ro", "./keys/private/org-b.key:/keys/private/org-b.key:ro"]
+    ports: ["127.0.0.1:8082:8081"]
+
+  web:
+    build: ./web
+    depends_on: [core-a, core-b]
+    environment:
+      ADMIN_TOKEN_A: ${ADMIN_TOKEN_A}
+      ADMIN_TOKEN_B: ${ADMIN_TOKEN_B}
+    ports: ["127.0.0.1:5173:80"]
+
+volumes:
+  db-data:

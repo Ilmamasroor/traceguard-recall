@@ -1,0 +1,40 @@
+# One application, two run modes: SPRING_PROFILES_ACTIVE=core or SPRING_PROFILES_ACTIVE=log
+server:
+  port: ${PORT:8081}
+spring:
+  application:
+    name: traceguard
+  threads:
+    virtual:
+      enabled: true
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/tg_org_a}
+    username: ${DB_USER:tg}
+    password: ${DB_PASSWORD:tg}
+  ai:
+    model:
+      # "none" uses the built-in rules. Set AI_PROVIDER=openai and OPENAI_API_KEY to use a model.
+      chat: ${AI_PROVIDER:none}
+      embedding: none
+      image: none
+      moderation: none
+      audio:
+        speech: none
+        transcription: none
+    openai:
+      api-key: ${OPENAI_API_KEY:}
+      base-url: ${OPENAI_BASE_URL:https://api.openai.com}
+      chat:
+        options:
+          model: ${AI_MODEL:gpt-4o-mini}
+
+traceguard:
+  org-id: ${ORG_ID:org-a}
+  # Folder written by scripts/keys.mjs
+  keys-dir: ${KEYS_DIR:../keys}
+  threshold: ${SIGNATURE_THRESHOLD:2}
+  admin-token: ${ADMIN_TOKEN:}
+  log-url: ${LOG_URL:http://localhost:8090}
+  opa-url: ${OPA_URL:http://localhost:8181}
+  github-api-url: ${GITHUB_API_URL:https://api.github.com}
+  github-token: ${GITHUB_TOKEN:}

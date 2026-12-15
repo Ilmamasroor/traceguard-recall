@@ -1,0 +1,9 @@
+{
+  "name": "traceguard-sidecar",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "bin": { "tg": "./tg.mjs" },
+  "scripts": { "test": "node --test" },
+  "engines": { "node": ">=20" }
+}

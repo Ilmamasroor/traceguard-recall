@@ -1,0 +1,13 @@
+# nginx adds each organisation's token, so tokens never reach the browser.
+server {
+  listen 80;
+  root /usr/share/nginx/html;
+  location /api/org-a/ {
+    proxy_pass http://core-a:8081/api/v1/;
+    proxy_set_header Authorization "Bearer ${ADMIN_TOKEN_A}";
+  }
+  location /api/org-b/ {
+    proxy_pass http://core-b:8081/api/v1/;
+    proxy_set_header Authorization "Bearer ${ADMIN_TOKEN_B}";
+  }
+}
