@@ -37,8 +37,9 @@ export function tg(cwd, ...args) {
   return run.stdout.trim();
 }
 
+/** WAIT_FACTOR gives a very small server more time. */
 export async function until(what, check, ms = 20_000) {
-  const end = Date.now() + ms;
+  const end = Date.now() + ms * Number(process.env.WAIT_FACTOR ?? 1);
   for (;;) {
     const value = await check();
     if (value) return value;

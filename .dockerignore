@@ -1,0 +1,9 @@
+# For deploy/live/Dockerfile, which copies the whole project. Keys and tokens must never enter an image.
+.git
+.env
+keys
+demo-repos
+**/node_modules
+**/dist
+**/target
+**/*.log

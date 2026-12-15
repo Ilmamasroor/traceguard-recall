@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: traceguard-recall
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./deploy/live/Dockerfile
+    dockerContext: .
+    healthCheckPath: /
+    envVars:
+      - key: JUDGE_PASSWORD
+        sync: false

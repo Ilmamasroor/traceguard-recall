@@ -10,6 +10,10 @@ import org.springframework.scheduling.annotation.EnableScheduling;
 @EnableScheduling
 public class TraceGuardApplication {
     public static void main(String[] args) {
-        SpringApplication.run(TraceGuardApplication.class, args);
+        if ("live".equals(System.getenv("RUN_MODE"))) {
+            LiveDemo.start();
+        } else {
+            SpringApplication.run(TraceGuardApplication.class, args);
+        }
     }
 }

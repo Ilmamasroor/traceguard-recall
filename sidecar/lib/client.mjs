@@ -107,7 +107,7 @@ export async function request(url, body, headers = {}) {
     method: body === undefined ? 'GET' : 'POST',
     headers: { 'Content-Type': 'application/json', ...headers },
     body: body === undefined ? undefined : JSON.stringify(body),
-    signal: AbortSignal.timeout(15_000),
+    signal: AbortSignal.timeout(Number(process.env.TG_TIMEOUT_MS ?? 15_000)),
   });
   const text = await response.text();
   let answer = {};

@@ -9,9 +9,11 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.time.Duration;
 
-/** JSON over HTTP with short timeouts. */
+/** JSON over HTTP with short timeouts. A very small server can raise them with -Dtraceguard.http.seconds. */
 final class HttpJson {
-    private final HttpClient client = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(3)).build();
+    private static final Duration TIMEOUT = Duration.ofSeconds(Integer.getInteger("traceguard.http.seconds", 5));
+
+    private final HttpClient client = HttpClient.newBuilder().connectTimeout(TIMEOUT).build();
 
     <T> T get(String url, Class<T> type) {
         return send(HttpRequest.newBuilder(URI.create(url)).GET(), type);
@@ -26,7 +28,7 @@ final class HttpJson {
 
     private <T> T send(HttpRequest.Builder request, Class<T> type) {
         try {
-            HttpResponse<String> response = client.send(request.timeout(Duration.ofSeconds(5)).build(),
+            HttpResponse<String> response = client.send(request.timeout(TIMEOUT).build(),
                     HttpResponse.BodyHandlers.ofString());
             if (response.statusCode() / 100 != 2) throw new ApiException(502, "Upstream answered " + response.statusCode());
             return Json.read(response.body(), type);
