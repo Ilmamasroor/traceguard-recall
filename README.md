@@ -43,7 +43,7 @@ and co-sign clicks yourself in the dashboard.
 | 2 | The merge gate asks for a review. It is approved anyway and squash-merged |
 | 3 | Organisation A flags the issue, and the recall lists the affected hunks |
 | 4 | Organisation B co-signs. At 2 of 2 signatures its own recall runs |
-| 5 | The same lookup by hand: see [docs/manual-comparison.md](docs/manual-comparison.md) |
+| 5 | The same lookup by hand. This comparison was planned but not done in this round: see [docs/manual-comparison.md](docs/manual-comparison.md) |
 | 6 | A forged signature is rejected, and an edited log entry fails its proof |
 
 The demo plays a recorded session through the same code that handles live Claude Code hooks. The issue is made up.

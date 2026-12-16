@@ -1,6 +1,6 @@
 # Step 5: the same lookup by hand
 
-Nobody has run this yet. Time it with the demo repository, write down real numbers, and then delete this line.
+This comparison was planned but not done in this round.
 
 1. Run demo steps 1 to 3, so `demo-repos/org-a-shop` holds the squash commit.
 2. Ask someone who has not seen the recall report: "Which merged lines did issue 42 influence?"

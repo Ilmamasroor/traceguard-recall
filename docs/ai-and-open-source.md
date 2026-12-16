@@ -6,19 +6,20 @@ ActTrident AI Hackathon 2026 allows AI tools and open-source software if their u
 
 | Tool | Used for | Checked how |
 | --- | --- | --- |
-| Claude (Anthropic) | Early idea and prior-art research | TEAM: say how you checked it |
-| Claude (Anthropic) | Drafting the architecture document, build plan and README | TEAM: say how you checked it |
-| Claude (Anthropic) | Writing the first version of the code in every folder, the tests, the demo sessions and the evaluation script | Automated tests and the results in `docs/results.md`. TEAM: add your own review |
-| Claude Code (Anthropic) | Setting up the laptop tools, creating the repository, running the first Docker build, demo and tests, adding the live version files, and updating the README and `render.yaml` | We checked the demo output and test results |
+| Claude (Anthropic) | Early idea and prior-art research | Ilma read it fully |
+| Claude (Anthropic) | Drafting the architecture document, build plan and README | Ilma read them fully and compared them with the running demo |
+| Claude (Anthropic) | Writing the first version of the code in every folder, the tests, the demo sessions and the evaluation script | Automated tests and the results in `docs/results.md`. Ilma read code in `server/` (Java) and `web/` (React) |
+| Claude Code (Anthropic) | Setting up the laptop tools, creating the repository, running the first Docker build, demo and tests, adding the live version files, and updating the README and `render.yaml` | Ilma checked the demo output and test results |
 
-TEAM: add any AI tool used for the Round 1 proposal or the video, then delete every line or note that starts with TEAM.
+The Round 1 proposal was drafted with ChatGPT. For the video, we used Google Flow and video editing tools. The product
+demo in the video is a real screen recording.
 
 ## What the team did
 
-Ilma chose the project and the Java, Spring Boot and React stack. She ran the build, demo and evaluation on her laptop,
-and deployed the site on Render and Vercel.
+Ilma Masroor did the work for this round. Ilma chose the project and the Java, Spring Boot and React stack. She ran
+the build, demo and evaluation on her laptop, and deployed the site on Render and Vercel.
 
-TEAM: Muneeba writes two or three true sentences here: what you decided, built, fixed, tested and measured.
+Muneeba Tahir and Fatima Khan are team members, but were not available to work on this round.
 
 ## AI inside the product
 
