@@ -5,6 +5,16 @@ A product recall for poisoned AI coding-agent context.
 When text that a coding agent read is later proven malicious, TraceGuard Recall lists the merged code it may
 have influenced. It does this first in your own organisation, then across partners, without sharing source code.
 
+## Links
+
+- Live demo: https://traceguard-recall.vercel.app
+- Demo video: coming soon
+- Architecture: [docs/architecture.pdf](docs/architecture.pdf)
+- Test results: [docs/results.md](docs/results.md)
+
+Anyone can view the live demo. Making changes needs the judge login. If the demo was asleep, it may take about
+5 minutes to load.
+
 ![A recall report that lists four merged hunks under three confidence labels](docs/images/recall-report.png)
 
 ## Run it
@@ -97,4 +107,4 @@ and open-source component, what each was used for, and what the team did.
 - Files that the agent changes through shell commands are not recorded as edits.
 - Code merged before the sidecar was installed cannot be recalled.
 - A summary of a web page can differ between sessions, so partners then match on its address instead of its text.
-- This is a prototype. All services run on one computer and the keys are demo keys.
+- This is a prototype. Locally, all services run on one computer and the keys are demo keys.

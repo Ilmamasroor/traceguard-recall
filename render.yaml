@@ -7,6 +7,7 @@ services:
     dockerfilePath: ./deploy/live/Dockerfile
     dockerContext: .
     healthCheckPath: /
+    autoDeploy: false
     envVars:
       - key: JUDGE_PASSWORD
         sync: false
